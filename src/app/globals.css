@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 40% 98%;
+  --foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --accent-glow: rgba(59, 130, 246, 0.4);
+}
+
+html.dark {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 96%;
+  --border: 217 33% 17%;
+  --glass-bg: rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(148, 163, 184, 0.12);
+  --accent-glow: rgba(59, 130, 246, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f0f4ff;
+  color: #0f172a;
+}
+
+html.dark body {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-slate-200/70 bg-white/80 shadow-sm backdrop-blur-xl;
+  }
+
+  html.dark .glass-panel {
+    @apply border-slate-800/80 bg-slate-900/70 shadow-sm;
+  }
+
+  .glass-input {
+    @apply border border-slate-200/80 bg-white/70 shadow-sm backdrop-blur-md transition-colors duration-200;
+  }
+
+  html.dark .glass-input {
+    @apply border-slate-700/70 bg-slate-900/60;
+  }
+
+  .glass-input:focus {
+    @apply border-blue-400/50 ring-2 ring-blue-500/15;
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500;
+  }
+
+  .dashboard-surface {
+    @apply rounded-2xl border border-slate-200/60 bg-white/60 dark:border-slate-800/70 dark:bg-slate-900/40;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}
